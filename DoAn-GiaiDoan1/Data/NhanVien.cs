@@ -14,9 +14,11 @@ namespace DoAn_GiaiDoan1.Data
         public string ChucVu { get; set; }
         public string SDT { get; set; }
          public string GioiTinh { get; set; }
+        public string TenDangNhap { get; set; }
+        public string MatKhau { get; set; }
         public virtual ObservableCollectionListSource<HoaDon> HoaDon { get; } = new();
         public virtual ObservableCollectionListSource<PhanCong> PhanCong { get; } = new();
 
-        public TaiKhoan TaiKhoan { get; set; }
+       
     }
 }

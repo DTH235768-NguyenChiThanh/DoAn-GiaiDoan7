@@ -78,7 +78,9 @@ namespace DoAn_GiaiDoan1.Migrations
                     TenNV = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ChucVu = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     SDT = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    GioiTinh = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    GioiTinh = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    TenDangNhap = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    MatKhau = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -130,29 +132,6 @@ namespace DoAn_GiaiDoan1.Migrations
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_PhanCong_NhanVien_NhanVienID",
-                        column: x => x.NhanVienID,
-                        principalTable: "NhanVien",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "TaiKhoan",
-                columns: table => new
-                {
-                    ID = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    TenDangNhap = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    MatKhau = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    VaiTro = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    TrangThai = table.Column<bool>(type: "bit", nullable: false),
-                    NhanVienID = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_TaiKhoan", x => x.ID);
-                    table.ForeignKey(
-                        name: "FK_TaiKhoan_NhanVien_NhanVienID",
                         column: x => x.NhanVienID,
                         principalTable: "NhanVien",
                         principalColumn: "ID",
@@ -330,12 +309,6 @@ namespace DoAn_GiaiDoan1.Migrations
                 column: "LoaiPhongID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_TaiKhoan_NhanVienID",
-                table: "TaiKhoan",
-                column: "NhanVienID",
-                unique: true);
-
-            migrationBuilder.CreateIndex(
                 name: "IX_ThanhToan_HoaDonID",
                 table: "ThanhToan",
                 column: "HoaDonID");
@@ -352,9 +325,6 @@ namespace DoAn_GiaiDoan1.Migrations
 
             migrationBuilder.DropTable(
                 name: "PhanCong");
-
-            migrationBuilder.DropTable(
-                name: "TaiKhoan");
 
             migrationBuilder.DropTable(
                 name: "ThanhToan");

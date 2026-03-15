@@ -9,7 +9,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ClosedXML.Excel;
 namespace DoAn_GiaiDoan1.Forms
 {
     public partial class frmNhanVien : Form
@@ -29,6 +28,8 @@ namespace DoAn_GiaiDoan1.Forms
             txtTenNV.Enabled = giaTri;
             txtChucVu.Enabled = giaTri;
             txtSDT.Enabled = giaTri;
+            txtTenDangNhap.Enabled = giaTri;
+            txtMatKhau.Enabled = giaTri;
             rdbNam.Enabled = giaTri;
             rdbNu.Enabled = giaTri;
             btnThem.Enabled = !giaTri;
@@ -55,6 +56,11 @@ namespace DoAn_GiaiDoan1.Forms
             txtSDT.DataBindings.Clear();
             txtSDT.DataBindings.Add("Text", bindingSource, "SDT", false, DataSourceUpdateMode.Never);
 
+            txtTenDangNhap.DataBindings.Clear();
+            txtTenDangNhap.DataBindings.Add("Text", bindingSource, "TenDangNhap", false, DataSourceUpdateMode.Never);
+
+            txtMatKhau.DataBindings.Clear();
+            txtMatKhau.PasswordChar = '*';
 
             dataGridView1.DataSource = bindingSource;
         }
@@ -66,6 +72,8 @@ namespace DoAn_GiaiDoan1.Forms
             txtTenNV.Clear();
             txtChucVu.Clear();
             txtSDT.Clear();
+            txtTenDangNhap.Clear();
+            txtMatKhau.Clear();
             rdbNu.Checked = false;
             rdbNam.Checked = false;
         }
@@ -95,6 +103,8 @@ namespace DoAn_GiaiDoan1.Forms
                     nv.ChucVu = txtChucVu.Text;
                     nv.SDT = txtSDT.Text;
                     nv.GioiTinh = gioiTinh;
+                    nv.TenDangNhap = txtTenDangNhap.Text;
+                    nv.MatKhau = BCrypt.Net.BCrypt.HashPassword(txtMatKhau.Text);
                     context.NhanVien.Add(nv);
                     context.SaveChanges();
                 }
@@ -107,6 +117,8 @@ namespace DoAn_GiaiDoan1.Forms
                         nv.ChucVu = txtChucVu.Text;
                         nv.SDT = txtSDT.Text;
                         nv.GioiTinh = gioiTinh;
+                        nv.TenDangNhap = txtTenDangNhap.Text;
+                        nv.MatKhau = BCrypt.Net.BCrypt.HashPassword(txtMatKhau.Text);
                         context.NhanVien.Update(nv);
                         context.SaveChanges();
                     }

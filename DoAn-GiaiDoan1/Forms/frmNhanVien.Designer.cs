@@ -30,6 +30,12 @@
         {
             label3 = new Label();
             groupBox1 = new GroupBox();
+            txtMatKhau = new TextBox();
+            label5 = new Label();
+            txtTenDangNhap = new TextBox();
+            label4 = new Label();
+            btnNhap = new Button();
+            button2 = new Button();
             groupBox3 = new GroupBox();
             rdbNam = new RadioButton();
             rdbNu = new RadioButton();
@@ -44,19 +50,20 @@
             btnThem = new Button();
             txtTenNV = new TextBox();
             label1 = new Label();
+            groupBox2 = new GroupBox();
             dataGridView1 = new DataGridView();
             ID = new DataGridViewTextBoxColumn();
-            TenNV = new DataGridViewTextBoxColumn();
             ChucVu = new DataGridViewTextBoxColumn();
+            TenNV = new DataGridViewTextBoxColumn();
+            GioiTinh = new DataGridViewTextBoxColumn();
+            TenDangNhap = new DataGridViewTextBoxColumn();
+            MatKhau = new DataGridViewTextBoxColumn();
             SDT = new DataGridViewTextBoxColumn();
-            groupBox2 = new GroupBox();
             backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            btnNhap = new Button();
-            button2 = new Button();
             groupBox1.SuspendLayout();
             groupBox3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // label3
@@ -72,6 +79,10 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(txtMatKhau);
+            groupBox1.Controls.Add(label5);
+            groupBox1.Controls.Add(txtTenDangNhap);
+            groupBox1.Controls.Add(label4);
             groupBox1.Controls.Add(btnNhap);
             groupBox1.Controls.Add(button2);
             groupBox1.Controls.Add(groupBox3);
@@ -92,16 +103,80 @@
             groupBox1.Margin = new Padding(4);
             groupBox1.Name = "groupBox1";
             groupBox1.Padding = new Padding(4);
-            groupBox1.Size = new Size(967, 224);
+            groupBox1.Size = new Size(967, 319);
             groupBox1.TabIndex = 5;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông Tin Nhân Viên";
+            // 
+            // txtMatKhau
+            // 
+            txtMatKhau.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMatKhau.Location = new Point(181, 167);
+            txtMatKhau.Margin = new Padding(4);
+            txtMatKhau.Name = "txtMatKhau";
+            txtMatKhau.Size = new Size(391, 26);
+            txtMatKhau.TabIndex = 18;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(17, 171);
+            label5.Margin = new Padding(4, 0, 4, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(101, 19);
+            label5.TabIndex = 17;
+            label5.Text = "Mật Khẩu(*):";
+            // 
+            // txtTenDangNhap
+            // 
+            txtTenDangNhap.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtTenDangNhap.Location = new Point(181, 133);
+            txtTenDangNhap.Margin = new Padding(4);
+            txtTenDangNhap.Name = "txtTenDangNhap";
+            txtTenDangNhap.Size = new Size(391, 26);
+            txtTenDangNhap.TabIndex = 16;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(17, 137);
+            label4.Margin = new Padding(4, 0, 4, 0);
+            label4.Name = "label4";
+            label4.Size = new Size(138, 19);
+            label4.TabIndex = 15;
+            label4.Text = "Tên Đăng Nhập(*):";
+            // 
+            // btnNhap
+            // 
+            btnNhap.BackColor = Color.White;
+            btnNhap.Location = new Point(622, 216);
+            btnNhap.Margin = new Padding(4);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(134, 48);
+            btnNhap.TabIndex = 14;
+            btnNhap.Text = "Nhập";
+            btnNhap.UseVisualStyleBackColor = false;
+            btnNhap.Click += btnNhap_Click;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.White;
+            button2.Location = new Point(789, 216);
+            button2.Margin = new Padding(4);
+            button2.Name = "button2";
+            button2.Size = new Size(134, 48);
+            button2.TabIndex = 13;
+            button2.Text = "Xuất";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
             // 
             // groupBox3
             // 
             groupBox3.Controls.Add(rdbNam);
             groupBox3.Controls.Add(rdbNu);
-            groupBox3.Location = new Point(89, 150);
+            groupBox3.Location = new Point(77, 225);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(439, 67);
             groupBox3.TabIndex = 12;
@@ -162,10 +237,10 @@
             // btnSua
             // 
             btnSua.BackColor = Color.White;
-            btnSua.Location = new Point(621, 69);
+            btnSua.Location = new Point(622, 109);
             btnSua.Margin = new Padding(4);
             btnSua.Name = "btnSua";
-            btnSua.Size = new Size(134, 33);
+            btnSua.Size = new Size(134, 48);
             btnSua.TabIndex = 7;
             btnSua.Text = "Sửa";
             btnSua.UseVisualStyleBackColor = false;
@@ -174,10 +249,10 @@
             // btnHuy
             // 
             btnHuy.BackColor = Color.White;
-            btnHuy.Location = new Point(788, 69);
+            btnHuy.Location = new Point(789, 109);
             btnHuy.Margin = new Padding(4);
             btnHuy.Name = "btnHuy";
-            btnHuy.Size = new Size(134, 33);
+            btnHuy.Size = new Size(134, 48);
             btnHuy.TabIndex = 6;
             btnHuy.Text = "Huỷ bỏ";
             btnHuy.UseVisualStyleBackColor = false;
@@ -186,10 +261,10 @@
             // btnThoat
             // 
             btnThoat.BackColor = Color.White;
-            btnThoat.Location = new Point(788, 124);
+            btnThoat.Location = new Point(789, 164);
             btnThoat.Margin = new Padding(4);
             btnThoat.Name = "btnThoat";
-            btnThoat.Size = new Size(134, 33);
+            btnThoat.Size = new Size(134, 48);
             btnThoat.TabIndex = 5;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = false;
@@ -199,10 +274,10 @@
             // 
             btnLuu.BackColor = Color.Khaki;
             btnLuu.ForeColor = Color.Red;
-            btnLuu.Location = new Point(621, 124);
+            btnLuu.Location = new Point(622, 164);
             btnLuu.Margin = new Padding(4);
             btnLuu.Name = "btnLuu";
-            btnLuu.Size = new Size(134, 33);
+            btnLuu.Size = new Size(134, 48);
             btnLuu.TabIndex = 4;
             btnLuu.Text = "Lưu";
             btnLuu.UseVisualStyleBackColor = false;
@@ -212,10 +287,10 @@
             // 
             btnXoa.BackColor = Color.Khaki;
             btnXoa.ForeColor = Color.Red;
-            btnXoa.Location = new Point(788, 17);
+            btnXoa.Location = new Point(789, 57);
             btnXoa.Margin = new Padding(4);
             btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(134, 33);
+            btnXoa.Size = new Size(134, 48);
             btnXoa.TabIndex = 3;
             btnXoa.Text = "Xoá";
             btnXoa.UseVisualStyleBackColor = false;
@@ -224,10 +299,10 @@
             // btnThem
             // 
             btnThem.BackColor = Color.White;
-            btnThem.Location = new Point(621, 17);
+            btnThem.Location = new Point(622, 57);
             btnThem.Margin = new Padding(4);
             btnThem.Name = "btnThem";
-            btnThem.Size = new Size(134, 33);
+            btnThem.Size = new Size(134, 48);
             btnThem.TabIndex = 2;
             btnThem.Text = "Thêm";
             btnThem.UseVisualStyleBackColor = false;
@@ -253,19 +328,30 @@
             label1.TabIndex = 0;
             label1.Text = "Tên Nhân Viên(*):";
             // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(dataGridView1);
+            groupBox2.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            groupBox2.Location = new Point(13, 370);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(967, 181);
+            groupBox2.TabIndex = 6;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Danh sách nhân viên";
+            // 
             // dataGridView1
             // 
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ID, TenNV, ChucVu, SDT });
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ID, ChucVu, TenNV, GioiTinh, TenDangNhap, MatKhau, SDT });
             dataGridView1.Dock = DockStyle.Fill;
             dataGridView1.Location = new Point(3, 22);
             dataGridView1.MultiSelect = false;
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(961, 269);
-            dataGridView1.TabIndex = 1;
+            dataGridView1.Size = new Size(961, 156);
+            dataGridView1.TabIndex = 0;
             // 
             // ID
             // 
@@ -273,58 +359,41 @@
             ID.HeaderText = "ID";
             ID.Name = "ID";
             // 
-            // TenNV
-            // 
-            TenNV.DataPropertyName = "TenNV";
-            TenNV.HeaderText = "Tên Nhân Viên";
-            TenNV.Name = "TenNV";
-            // 
             // ChucVu
             // 
             ChucVu.DataPropertyName = "ChucVu";
             ChucVu.HeaderText = "Chức Vụ";
             ChucVu.Name = "ChucVu";
             // 
+            // TenNV
+            // 
+            TenNV.DataPropertyName = "TenNV";
+            TenNV.HeaderText = "Tên Nhân Viên";
+            TenNV.Name = "TenNV";
+            // 
+            // GioiTinh
+            // 
+            GioiTinh.DataPropertyName = "GioiTinh";
+            GioiTinh.HeaderText = "Giới Tính";
+            GioiTinh.Name = "GioiTinh";
+            // 
+            // TenDangNhap
+            // 
+            TenDangNhap.DataPropertyName = "TenDangNhap";
+            TenDangNhap.HeaderText = "Tên Đăng Nhập";
+            TenDangNhap.Name = "TenDangNhap";
+            // 
+            // MatKhau
+            // 
+            MatKhau.DataPropertyName = "MatKhau";
+            MatKhau.HeaderText = "Mật Khẩu";
+            MatKhau.Name = "MatKhau";
+            // 
             // SDT
             // 
             SDT.DataPropertyName = "SDT";
-            SDT.HeaderText = "Số Điện Thoại";
+            SDT.HeaderText = "Số ĐT";
             SDT.Name = "SDT";
-            // 
-            // groupBox2
-            // 
-            groupBox2.Controls.Add(dataGridView1);
-            groupBox2.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            groupBox2.Location = new Point(13, 257);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(967, 294);
-            groupBox2.TabIndex = 6;
-            groupBox2.TabStop = false;
-            groupBox2.Text = "Danh sách nhân viên";
-            // 
-            // btnNhap
-            // 
-            btnNhap.BackColor = Color.White;
-            btnNhap.Location = new Point(621, 176);
-            btnNhap.Margin = new Padding(4);
-            btnNhap.Name = "btnNhap";
-            btnNhap.Size = new Size(134, 33);
-            btnNhap.TabIndex = 14;
-            btnNhap.Text = "Nhập";
-            btnNhap.UseVisualStyleBackColor = false;
-            btnNhap.Click += btnNhap_Click;
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.White;
-            button2.Location = new Point(788, 176);
-            button2.Margin = new Padding(4);
-            button2.Name = "button2";
-            button2.Size = new Size(134, 33);
-            button2.TabIndex = 13;
-            button2.Text = "Xuất";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
             // 
             // frmNhanVien
             // 
@@ -337,14 +406,15 @@
             Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
             Name = "frmNhanVien";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "frmNhanVien";
             Load += frmNhanVien_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
         }
 
@@ -363,17 +433,24 @@
         private Button btnThem;
         private TextBox txtTenNV;
         private Label label1;
-        private DataGridView dataGridView1;
         private GroupBox groupBox2;
-        private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn TenNV;
-        private DataGridViewTextBoxColumn ChucVu;
-        private DataGridViewTextBoxColumn SDT;
         private GroupBox groupBox3;
         private RadioButton rdbNam;
         private RadioButton rdbNu;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private Button btnNhap;
         private Button button2;
+        private TextBox txtMatKhau;
+        private Label label5;
+        private TextBox txtTenDangNhap;
+        private Label label4;
+        private DataGridView dataGridView1;
+        private DataGridViewTextBoxColumn ID;
+        private DataGridViewTextBoxColumn ChucVu;
+        private DataGridViewTextBoxColumn TenNV;
+        private DataGridViewTextBoxColumn GioiTinh;
+        private DataGridViewTextBoxColumn TenDangNhap;
+        private DataGridViewTextBoxColumn MatKhau;
+        private DataGridViewTextBoxColumn SDT;
     }
 }

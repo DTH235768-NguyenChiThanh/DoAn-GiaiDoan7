@@ -156,7 +156,6 @@ namespace DoAn_GiaiDoan1.Forms
                 GiaGio = r.GiaGio,
                 TenLoaiPhong = r.LoaiPhong.TenLoaiPhong,
                 TrangThai = r.TrangThai,
-                //inhAnh = r.HinhAnh
                 HinhAnh = (!string.IsNullOrEmpty(r.HinhAnh) &&
                    File.Exists(Path.Combine(imagesFolder, r.HinhAnh)))
                    ? Image.FromFile(Path.Combine(imagesFolder, r.HinhAnh))
@@ -197,7 +196,6 @@ namespace DoAn_GiaiDoan1.Forms
             picHinhAnh.DataBindings.Add(hinhAnh);
 
 
-            //picHinhAnh.DataBindings.Add("Image", bindingSource, "HinhAnh");
             dataGridView1.DataSource = bindingSource;
         }
 
