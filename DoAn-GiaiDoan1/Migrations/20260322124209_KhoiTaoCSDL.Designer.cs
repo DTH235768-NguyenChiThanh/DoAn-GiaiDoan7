@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DoAn_GiaiDoan1.Migrations
 {
     [DbContext(typeof(QLQKOKDbContext))]
-    [Migration("20260313083057_KhoiTaoCSDL")]
+    [Migration("20260322124209_KhoiTaoCSDL")]
     partial class KhoiTaoCSDL
     {
         /// <inheritdoc />
@@ -90,9 +90,6 @@ namespace DoAn_GiaiDoan1.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
-
-                    b.Property<int>("KHID")
-                        .HasColumnType("int");
 
                     b.Property<int>("KhachHangID")
                         .HasColumnType("int");

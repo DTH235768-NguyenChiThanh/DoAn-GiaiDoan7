@@ -23,18 +23,16 @@ namespace DoAn_GiaiDoan1.Forms
         QLQKOKDbContext context = new QLQKOKDbContext();
         bool xulyThem = false;
         int id;
-        string imagesFolder = Path.Combine(
-    Directory.GetParent(Application.StartupPath).Parent.Parent.FullName,
-    "Images"
+        string imagesFolder = Path.Combine(Directory.GetParent(Application.StartupPath).Parent.Parent.FullName,"Images"
 );
         private void BatTatChucNang(bool giaTri)
         {
             btnLuu.Enabled = giaTri;
             btnHuy.Enabled = giaTri;
             txtTenPhong.Enabled = giaTri;
-            rdbTrong.Enabled = giaTri;
+            rdbTrong.Enabled = false;
             txtGiaGio.Enabled = giaTri;
-            rdbĐangDung.Enabled = giaTri;
+            rdbĐangDung.Enabled = false;
             rdbBaoTri.Enabled = giaTri;
             btnThem.Enabled = !giaTri;
             btnSua.Enabled = !giaTri;
@@ -54,7 +52,7 @@ namespace DoAn_GiaiDoan1.Forms
             txtTenPhong.Clear();
             txtGiaGio.Clear();
             cbLoaiPhong.Text = "";
-            rdbTrong.Checked = false;
+            rdbTrong.Checked = true;
             rdbĐangDung.Checked = false;
             rdbBaoTri.Checked = false;
             picHinhAnh.Image = null;
@@ -65,6 +63,14 @@ namespace DoAn_GiaiDoan1.Forms
             xulyThem = false;
             BatTatChucNang(true);
             id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["IDPhong"].Value.ToString());
+
+            string trangThai = dataGridView1.CurrentRow.Cells["TrangThai"].Value.ToString();
+
+            if (trangThai == "Đang dùng")
+            {
+                MessageBox.Show("Phòng đang được sử dụng, không thể sửa!", "Cảnh báo");
+                return;
+            }
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
@@ -78,9 +84,12 @@ namespace DoAn_GiaiDoan1.Forms
                 MessageBox.Show("Vui lòng nhập đầy đủ thông tin phòng ", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             else
             {
-                string trangThai =
-                    rdbTrong.Checked ? "Trống" :
-                    rdbĐangDung.Checked ? "Đang dùng" : "Bảo trì";
+                string trangThai = "Trống";
+                if(rdbBaoTri.Checked)
+                {
+                    trangThai = "Bảo trì";
+                }    
+                    
                 if (!decimal.TryParse(txtGiaGio.Text, out decimal giaGio))
                 {
                     MessageBox.Show("Vui lòng nhập giá giờ hợp lệ", "Lỗi",
@@ -126,6 +135,13 @@ namespace DoAn_GiaiDoan1.Forms
                 }
                 context.SaveChanges();
                 frmPhong_Load_1(sender, e);
+            }
+            string trangThai = dataGridView1.CurrentRow.Cells["TrangThai"].Value.ToString();
+
+            if (trangThai == "Đang dùng")
+            {
+                MessageBox.Show("Phòng đang được sử dụng, không thể xóa!", "Cảnh báo");
+                return;
             }
         }
 
@@ -221,36 +237,7 @@ namespace DoAn_GiaiDoan1.Forms
             }
         }
 
-        /*rivate void dataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
-         {
-
-             /* if (dataGridView1.Columns[e.ColumnIndex].Name == "HinhAnh")
-              {
-                  Image image = Image.FromFile(Path.Combine(imagesFolder, e.Value.ToString()));
-                  image = new Bitmap(image, 24, 24);
-                  e.Value = image;
-              }
-             if (dataGridView1.Columns[e.ColumnIndex].Name == "HinhAnh")
-             {
-                 if (e.Value != null)
-                 {
-                     string fullPath = Path.Combine(imagesFolder, e.Value.ToString());
-
-                     if (File.Exists(fullPath))
-                     {
-                         Image image = Image.FromFile(fullPath);
-                         image = new Bitmap(image, 24, 24);
-                         e.Value = image;
-                     }
-                     else
-                     {
-                         e.Value = null;
-                     }
-                 }
-             }
-
-
-         }*/
+       
 
 
         private void btnDoiAnh_Click(object sender, EventArgs e)
@@ -321,6 +308,9 @@ namespace DoAn_GiaiDoan1.Forms
                             {
                                 Phong p = new Phong();
                                 p.TenPhong = r["TenPhong"].ToString();
+                                p.TrangThai = "Trống";
+                                p.LoaiPhongID = -1;
+                                p.GiaGio = 0;
                                 context.Phong.Add(p);
                             }
                             context.SaveChanges();

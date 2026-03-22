@@ -30,6 +30,10 @@
         {
             btnHuy = new Button();
             groupBox1 = new GroupBox();
+            groupBox3 = new GroupBox();
+            rdbDaTra = new RadioButton();
+            rdbDaDat = new RadioButton();
+            rdbDaNhan = new RadioButton();
             label8 = new Label();
             label7 = new Label();
             label6 = new Label();
@@ -48,12 +52,14 @@
             groupBox2 = new GroupBox();
             dataGridView1 = new DataGridView();
             ID = new DataGridViewTextBoxColumn();
-            KHID = new DataGridViewTextBoxColumn();
-            PhongID = new DataGridViewTextBoxColumn();
+            TenKhachHang = new DataGridViewTextBoxColumn();
+            TenPhong = new DataGridViewTextBoxColumn();
             TGBatDau = new DataGridViewTextBoxColumn();
             TGKetThuc = new DataGridViewTextBoxColumn();
+            NgayDat = new DataGridViewTextBoxColumn();
             TrangThai = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
+            groupBox3.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -68,9 +74,11 @@
             btnHuy.TabIndex = 6;
             btnHuy.Text = "Huỷ bỏ";
             btnHuy.UseVisualStyleBackColor = false;
+            btnHuy.Click += btnHuy_Click;
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(groupBox3);
             groupBox1.Controls.Add(label8);
             groupBox1.Controls.Add(label7);
             groupBox1.Controls.Add(label6);
@@ -97,11 +105,56 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Đặt Phòng";
             // 
+            // groupBox3
+            // 
+            groupBox3.Controls.Add(rdbDaTra);
+            groupBox3.Controls.Add(rdbDaDat);
+            groupBox3.Controls.Add(rdbDaNhan);
+            groupBox3.Location = new Point(17, 136);
+            groupBox3.Name = "groupBox3";
+            groupBox3.Size = new Size(339, 94);
+            groupBox3.TabIndex = 28;
+            groupBox3.TabStop = false;
+            groupBox3.Text = "Trạng Thái";
+            // 
+            // rdbDaTra
+            // 
+            rdbDaTra.AutoSize = true;
+            rdbDaTra.Location = new Point(232, 41);
+            rdbDaTra.Name = "rdbDaTra";
+            rdbDaTra.Size = new Size(70, 23);
+            rdbDaTra.TabIndex = 2;
+            rdbDaTra.TabStop = true;
+            rdbDaTra.Text = "Đã trả";
+            rdbDaTra.UseVisualStyleBackColor = true;
+            // 
+            // rdbDaDat
+            // 
+            rdbDaDat.AutoSize = true;
+            rdbDaDat.Location = new Point(131, 41);
+            rdbDaDat.Name = "rdbDaDat";
+            rdbDaDat.Size = new Size(72, 23);
+            rdbDaDat.TabIndex = 1;
+            rdbDaDat.TabStop = true;
+            rdbDaDat.Text = "Đã đặt";
+            rdbDaDat.UseVisualStyleBackColor = true;
+            // 
+            // rdbDaNhan
+            // 
+            rdbDaNhan.AutoSize = true;
+            rdbDaNhan.Location = new Point(29, 41);
+            rdbDaNhan.Name = "rdbDaNhan";
+            rdbDaNhan.Size = new Size(86, 23);
+            rdbDaNhan.TabIndex = 0;
+            rdbDaNhan.TabStop = true;
+            rdbDaNhan.Text = "Đã nhận";
+            rdbDaNhan.UseVisualStyleBackColor = true;
+            // 
             // label8
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(307, 76);
+            label8.Location = new Point(305, 50);
             label8.Margin = new Padding(4, 0, 4, 0);
             label8.Name = "label8";
             label8.Size = new Size(159, 19);
@@ -112,7 +165,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(307, 120);
+            label7.Location = new Point(305, 94);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
             label7.Size = new Size(169, 19);
@@ -123,7 +176,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(307, 171);
+            label6.Location = new Point(363, 142);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(101, 19);
@@ -133,7 +186,7 @@
             // dtpBatDau
             // 
             dtpBatDau.Format = DateTimePickerFormat.Time;
-            dtpBatDau.Location = new Point(485, 71);
+            dtpBatDau.Location = new Point(483, 45);
             dtpBatDau.Name = "dtpBatDau";
             dtpBatDau.Size = new Size(200, 26);
             dtpBatDau.TabIndex = 24;
@@ -141,14 +194,15 @@
             // dtpKetThuc
             // 
             dtpKetThuc.Format = DateTimePickerFormat.Time;
-            dtpKetThuc.Location = new Point(485, 114);
+            dtpKetThuc.Location = new Point(483, 88);
             dtpKetThuc.Name = "dtpKetThuc";
             dtpKetThuc.Size = new Size(200, 26);
             dtpKetThuc.TabIndex = 23;
             // 
             // dtpNgayDat
             // 
-            dtpNgayDat.Location = new Point(485, 164);
+            dtpNgayDat.Format = DateTimePickerFormat.Custom;
+            dtpNgayDat.Location = new Point(483, 136);
             dtpNgayDat.Name = "dtpNgayDat";
             dtpNgayDat.Size = new Size(200, 26);
             dtpNgayDat.TabIndex = 22;
@@ -157,7 +211,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(19, 81);
+            label2.Location = new Point(17, 55);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(115, 19);
@@ -168,7 +222,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(19, 121);
+            label1.Location = new Point(17, 95);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(73, 19);
@@ -178,7 +232,7 @@
             // cbPhong
             // 
             cbPhong.FormattingEnabled = true;
-            cbPhong.Location = new Point(141, 113);
+            cbPhong.Location = new Point(139, 87);
             cbPhong.Name = "cbPhong";
             cbPhong.Size = new Size(147, 27);
             cbPhong.TabIndex = 14;
@@ -186,7 +240,7 @@
             // cbKhachHang
             // 
             cbKhachHang.FormattingEnabled = true;
-            cbKhachHang.Location = new Point(141, 70);
+            cbKhachHang.Location = new Point(139, 44);
             cbKhachHang.Name = "cbKhachHang";
             cbKhachHang.Size = new Size(147, 27);
             cbKhachHang.TabIndex = 13;
@@ -201,6 +255,7 @@
             btnSua.TabIndex = 7;
             btnSua.Text = "Sửa";
             btnSua.UseVisualStyleBackColor = false;
+            btnSua.Click += btnSua_Click;
             // 
             // btnThoat
             // 
@@ -212,6 +267,7 @@
             btnThoat.TabIndex = 5;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = false;
+            btnThoat.Click += btnThoat_Click;
             // 
             // btnLuu
             // 
@@ -237,6 +293,7 @@
             btnXoa.TabIndex = 3;
             btnXoa.Text = "Xoá";
             btnXoa.UseVisualStyleBackColor = false;
+            btnXoa.Click += btnXoa_Click;
             // 
             // btnThem
             // 
@@ -267,10 +324,9 @@
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ID, KHID, PhongID, TGBatDau, TGKetThuc, TrangThai });
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ID, TenKhachHang, TenPhong, TGBatDau, TGKetThuc, NgayDat, TrangThai });
             dataGridView1.Dock = DockStyle.Fill;
             dataGridView1.Location = new Point(3, 22);
-            dataGridView1.MultiSelect = false;
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(961, 269);
             dataGridView1.TabIndex = 0;
@@ -281,17 +337,17 @@
             ID.HeaderText = "ID";
             ID.Name = "ID";
             // 
-            // KHID
+            // TenKhachHang
             // 
-            KHID.DataPropertyName = "KHID";
-            KHID.HeaderText = "Khách Hàng";
-            KHID.Name = "KHID";
+            TenKhachHang.DataPropertyName = "TenKhachHang";
+            TenKhachHang.HeaderText = "Khách Hàng";
+            TenKhachHang.Name = "TenKhachHang";
             // 
-            // PhongID
+            // TenPhong
             // 
-            PhongID.DataPropertyName = "PhongID";
-            PhongID.HeaderText = "Phòng";
-            PhongID.Name = "PhongID";
+            TenPhong.DataPropertyName = "TenPhong";
+            TenPhong.HeaderText = "Phòng";
+            TenPhong.Name = "TenPhong";
             // 
             // TGBatDau
             // 
@@ -304,6 +360,12 @@
             TGKetThuc.DataPropertyName = "TGKetThuc";
             TGKetThuc.HeaderText = "TG Kết Thúc";
             TGKetThuc.Name = "TGKetThuc";
+            // 
+            // NgayDat
+            // 
+            NgayDat.DataPropertyName = "NgayDat";
+            NgayDat.HeaderText = "Ngày Đặt";
+            NgayDat.Name = "NgayDat";
             // 
             // TrangThai
             // 
@@ -327,6 +389,8 @@
             Load += frmDatPhong_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
+            groupBox3.ResumeLayout(false);
+            groupBox3.PerformLayout();
             groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
@@ -352,12 +416,17 @@
         private DateTimePicker dtpBatDau;
         private DateTimePicker dtpKetThuc;
         private DateTimePicker dtpNgayDat;
+        private GroupBox groupBox3;
+        private RadioButton rdbDaDat;
+        private RadioButton rdbDaNhan;
+        private RadioButton rdbDaTra;
         private DataGridView dataGridView1;
         private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn KHID;
-        private DataGridViewTextBoxColumn PhongID;
+        private DataGridViewTextBoxColumn TenKhachHang;
+        private DataGridViewTextBoxColumn TenPhong;
         private DataGridViewTextBoxColumn TGBatDau;
         private DataGridViewTextBoxColumn TGKetThuc;
+        private DataGridViewTextBoxColumn NgayDat;
         private DataGridViewTextBoxColumn TrangThai;
     }
 }

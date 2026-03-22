@@ -88,9 +88,6 @@ namespace DoAn_GiaiDoan1.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<int>("KHID")
-                        .HasColumnType("int");
-
                     b.Property<int>("KhachHangID")
                         .HasColumnType("int");
 

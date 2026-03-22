@@ -144,13 +144,12 @@ namespace DoAn_GiaiDoan1.Migrations
                 {
                     ID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    KHID = table.Column<int>(type: "int", nullable: false),
+                    KhachHangID = table.Column<int>(type: "int", nullable: false),
                     PhongID = table.Column<int>(type: "int", nullable: false),
                     TGBatDau = table.Column<DateTime>(type: "datetime2", nullable: false),
                     TGKetThuc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     NgayDat = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    TrangThai = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    KhachHangID = table.Column<int>(type: "int", nullable: false)
+                    TrangThai = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
